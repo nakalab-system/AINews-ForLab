@@ -7,7 +7,7 @@ import {recentClips} from '@/lib/playlist.mjs';
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 export default function Home(){
  const [board,setBoard]=useState<Board|null>(null),[title,setTitle]=useState(''),[date,setDate]=useState(today),[text,setText]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');
- const [options,setOptions]=useState<GenerationOptions>({presenter:'human',tone:'restrained',reuseScript:true});
+ const [options,setOptions]=useState<GenerationOptions>({presenter:'human',tone:'standard',reuseScript:true});
  const [capabilities,setCapabilities]=useState<{presenters:string[];llm:string[];tts:string[]}|null>(null),[connectionError,setConnectionError]=useState('');
  async function checkCapabilities(){try{const r=await fetch('/api/videos/capabilities',{cache:'no-store'});const data=await r.json();if(!r.ok)throw Error(data.error||'生成サーバーに接続できません。');setCapabilities(data);setConnectionError('');}catch(e){setCapabilities(null);setConnectionError(e instanceof Error?e.message:'接続できません。')}}
  useEffect(()=>{void checkCapabilities()},[]);

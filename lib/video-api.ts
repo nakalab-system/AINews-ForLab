@@ -58,6 +58,7 @@ export async function upstream(path:string, init:RequestInit = {}, stream = fals
   try {
     const response = await fetch(`${base}${path}`,{...init,headers,cache:'no-store',redirect:'error',signal:stream?controller.signal:AbortSignal.timeout(timeout)});
     if (!response.ok && response.status !== 416) {
+      if(response.status===400){const detail=await response.clone().json().catch(()=>null);if(detail?.detail==='tone は standard / playful のいずれかです')throw new VideoApiError('接続先は旧版のため「落ち着いた紹介」に未対応です。動画の設定で「ニュース調」を選んでください。',400);}
       if (response.status === 404) throw new VideoApiError('生成ジョブが見つかりません。接続先や保存先の変更を確認してください。',404);
       if (response.status === 401 || response.status === 403) throw new VideoApiError('動画APIの認証に失敗しました。サーバーのAPIキーを確認してください。',502);
       if (response.status === 409) throw new VideoApiError('同じリクエストIDで異なる内容が送信されました。',409);

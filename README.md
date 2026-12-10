@@ -47,7 +47,7 @@ Vercelではパスワード未設定時に503、未認証時に401で保護し�
 
 [動画生成本体のPR #1](https://github.com/nakalab-system/AINews-LLM/pull/1) のフォームに対応しています。
 
-- キャスター・伝え方・台本再利用を画面で指定。初期値は `human / restrained / reuse_script=true`。
+- キャスター・伝え方・台本再利用を画面で指定。初期値は `human / standard / reuse_script=true`。
 - 横長・studio、番組名「中山研ニュース」、目標60秒。
 - capabilitiesで利用できる方式を確認。台本はollama → llamacpp → transformers → template、音声はkokoro → voicevox → sapiを優先。無音への自動切替はしません。
 - テンプレートのみの場合は画面に表示します。新しいキャスター素材・口元・字幕・尺調整は生成サーバーへのPR反映が必要です。画面だけではPRのデプロイ有無を判定できません。
