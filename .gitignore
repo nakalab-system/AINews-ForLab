@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.lab-data/
+.video-data/
+.env*
+!.env.example
+*.tsbuildinfo
+.vercel/
+*.log

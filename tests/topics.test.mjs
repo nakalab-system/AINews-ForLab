@@ -1,0 +1,7 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {splitTranscript,validMediaSource,validateBoard} from '../lib/topics.mjs';
+test('transcript keeps original text and requires explicit selection',()=>{const text='【研究進捗】\n田中：まだ検証中です。\n\n【輪講】\n次回は論文を読みます。';const topics=splitTranscript(text);assert.equal(topics.length,2);assert.equal(topics[0].excerpt,'【研究進捗】\n田中：まだ検証中です。');assert.equal(topics[0].body,'田中：まだ検証中です。');assert.ok(topics.every(t=>!t.selected));assert.equal(topics[1].category,'お知らせ')});
+test('rejects blank or excessive transcript',()=>{assert.throws(()=>splitTranscript('  '));assert.throws(()=>splitTranscript('a'.repeat(100001)));assert.throws(()=>splitTranscript('【見出し】'));assert.throws(()=>splitTranscript(Array(31).fill('話題').join('\n\n')))});
+test('media sources are restricted to local routes',()=>{assert.ok(validMediaSource('/api/media/demo-research'));assert.ok(validMediaSource('/api/videos/job-123/content'));for(const src of ['https://example.com/video.mp4','/api/media/../secret','javascript:alert(1)','/api/videos/a/content?redirect=x'])assert.equal(validMediaSource(src),false)});
+test('board rejects invalid selection and media',()=>{const b={revision:0,labName:'研究室',seminarName:'ゼミ',transcript:'研究',topics:splitTranscript('研究'),clips:[],generations:[]};assert.equal(validateBoard(b),b);assert.throws(()=>validateBoard({...b,topics:[{...b.topics[0],selected:'yes'}]}));assert.throws(()=>validateBoard({...b,clips:[{id:'x',title:'x',src:'https://evil.test/x',enabled:true,demo:false,duration:8}]}))});
